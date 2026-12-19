@@ -1,0 +1,287 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Space+Mono:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #030407;
+    color: #dceaff;
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    color: #1767ff;
+    opacity: 0.35;
+    animation: blink 3s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 0.12; }
+    to { opacity: 0.65; }
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+.small-title {
+    color: #438cff;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+h1 {
+    font-size: clamp(23px, 5vw, 34px);
+    margin: 12px 0;
+    color: #f5f8ff;
+    text-shadow: 0 0 18px #246bff66;
+}
+
+header p {
+    color: #7588a8;
+    font-size: 12px;
+}
+
+/* TELA PRINCIPAL */
+
+.screen {
+    background: #020204;
+    border: 2px solid #287bff;
+    outline: 1px solid #0d367c;
+    outline-offset: 5px;
+    box-shadow:
+        0 0 15px #1265ff33,
+        inset 0 0 25px #0c245022;
+    margin: 15px 6px 35px;
+    min-height: 330px;
+    text-align: left;
+    position: relative;
+}
+
+.screen-top {
+    height: 35px;
+    border-bottom: 1px solid #183e77;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 7px;
+    background: #080d18;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.red { background: #ff526b; }
+.yellow { background: #ffc45c; }
+.green { background: #50e6a0; }
+
+.screen-name {
+    margin-left: 8px;
+    font-size: 10px;
+    color: #718ab7;
+}
+
+.screen-content {
+    padding: 25px 20px 20px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#message {
+    width: 100%;
+    min-height: 120px;
+    color: #ff667e;
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+#message.letter {
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.welcome {
+    color: #ff536f;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff244c66;
+}
+
+/* DESENHOS */
+
+.heart-art {
+    display: none;
+    white-space: pre;
+    text-align: center;
+    font-family: monospace;
+    font-size: clamp(10px, 2.5vw, 16px);
+    line-height: 1.5;
+    margin: auto;
+    padding: 15px 0;
+    min-height: 0;
+}
+
+.screen-content.art-mode #message {
+    display: none;
+}
+
+.screen-content.art-mode .heart-art {
+    display: block;
+}
+
+.art-0 {
+    color: #ff6688;
+    text-shadow: 0 0 10px #ff285b;
+}
+
+.art-1 {
+    color: #ff4568;
+    text-shadow: 0 0 10px #ff174d;
+}
+
+.art-2 {
+    color: #75aaff;
+    text-shadow: 0 0 10px #287bff;
+}
+
+/* QUATRO ESPAÇOS */
+
+.doors {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.door {
+    position: relative;
+    background: #070c17;
+    border: 1px solid #194b91;
+    color: #d7e7ff;
+    padding: 17px 12px;
+    min-height: 100px;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.door:hover {
+    border-color: #4594ff;
+    background: #0b1830;
+    box-shadow: 0 0 18px #176cff44;
+    transform: translateY(-3px);
+}
+
+.door.active {
+    border-color: #ff526f;
+    box-shadow: 0 0 18px #ff315533;
+}
+
+.door-number {
+    display: block;
+    color: #398aff;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.door-name {
+    display: block;
+    font-size: 13px;
+}
+
+.door-symbol {
+    display: block;
+    color: #ff5575;
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+.special {
+    border-color: #8a3454;
+}
+
+.special .door-number {
+    color: #ff6584;
+}
+
+/* RODAPÉ */
+
+footer {
+    color: #536887;
+    font-size: 10px;
+    margin-top: 35px;
+}
+
+footer span {
+    color: #ff526f;
+}
+
+/* CELULAR */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 30px 15px;
+    }
+
+    .screen {
+        min-height: 310px;
+    }
+
+    .screen-content {
+        padding: 22px 12px;
+    }
+
+    #message {
+        font-size: 12px;
+    }
+
+    .heart-art {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .door {
+        min-height: 90px;
+        padding: 12px 8px;
+    }
+
+    .door-name {
+        font-size: 11px;
+    }
+}
